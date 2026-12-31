@@ -1,4 +1,4 @@
-import data from './portfolio.json'
+import data from './portfolio.json' with {type:'json'}
 import {siGithub, siGmail, siLeetcode, siPython, siPostgresql, siJavascript, siCplusplus,
   siGit, siPandas, siNumpy, siScikitlearn, siFlask} from 'simple-icons'
 import {faLinkedin} from '@fortawesome/free-brands-svg-icons'
@@ -24,14 +24,13 @@ export function social(url, name, label=name) {
 }
 
 const limit=5
-const cardHeading=document.body.dataset.page?'h2':'h3'
-const heading={projects:'Projects',experience:'Experience & Education'}
+export const heading={projects:'Projects',experience:'Experience & Education'}
 const history=[
   ...data.experience.map(item=>({...item,work:true})),
   ...data.education
 ].sort((a,b)=>b.start.localeCompare(a.start))
 const projects=[...data.projects].sort((a,b)=>a.rank-b.rank)
-const collections={projects,experience:history}
+export const collections={projects,experience:history}
 
 function tags(p) {
   return `<div class="tags">${p.stack.split(',').map(tag=>`<span>${escape(tag.trim())}</span>`).join('')}</div>`
@@ -44,35 +43,53 @@ function logo(entry) {
   const initials=label.split(' ').slice(0,2).map(s=>s[0]).join('')
   return `<span class="org" aria-hidden="true"><span>${escape(initials)}</span>${entry.logo?`<img src="${escape(entry.logo)}" alt="">`:''}</span>`
 }
-function title(entry) {
+export function title(entry) {
   return entry.title || (entry.work ? entry.position+' — '+entry.company : entry.degree)
 }
-function slug(item) {
+export function slug(item) {
   return [title(item),item.start].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 }
-function more(kind,item) {
-  const url=kind+'.html?item='+encodeURIComponent(slug(item))+(document.body.dataset.page?'&from=all':'')
+function more(kind,item,archive) {
+  const id=slug(item)
+  const url=import.meta.env?.DEV
+    ? kind+'.html?item='+id+(archive?'&amp;from=all':'')
+    : kind+'-'+id+'.html'+(archive?'?from=all':'')
   return `<a class="more" href="${url}">${item.work?'What I worked on':'View case study'} ${icon('arrow-right')}</a>`
 }
-function historyCard(entry) {
+function historyCard(entry,archive) {
+  const cardHeading=archive?'h2':'h3'
   return `<article class="card history-card">
     <div class="card-title"><${cardHeading}>${escape(title(entry))}</${cardHeading}>${logo(entry)}</div>
     ${entry.work?'':`<p class="school">${escape(entry.college)}</p>`}
     <span class="dates">${escape(entry.dates)}</span>
     <p>${escape(entry.description)}</p>
-    ${entry.work?more('experience',entry):''}
+    ${entry.work?more('experience',entry,archive):''}
   </article>`
 }
-function projectCard(p) {
+function projectCard(p,archive) {
+  const cardHeading=archive?'h2':'h3'
   return `<article class="card project-card">
     ${image(p)}
     <div class="project-body">
       <div class="card-title"><${cardHeading}>${escape(p.title)}</${cardHeading}>${social(p.url,'GitHub',p.title+' on GitHub')}</div>
-      <p>${escape(p.description)}</p>${tags(p)}${more('projects',p)}
+      <p>${escape(p.description)}</p>${tags(p)}${more('projects',p,archive)}
     </div>
   </article>`
 }
-function detail(kind,item) {
+export function detail(item) {
+  const meta=item.work?`<div class="detail-meta">${logo(item)}${escape(item.dates)}</div>`:
+    `${image(item)}<div class="detail-meta">${tags(item)}${social(item.url,'GitHub','View code on GitHub')}</div>`
+  return meta+`<p class="lead">${escape(item.description)}</p><div class="prose">${escape(item.details)}</div>`
+}
+export function timeline(kind,archive=false) {
+  const list=collections[kind]
+  const visible=archive ? list : list.slice(0,limit)
+  const card=kind==='projects'?projectCard:historyCard
+  const link=(!archive && list.length>limit) ?
+    `<a class="btn all" href="${kind}.html">View all ${heading[kind].toLowerCase()} ${icon('arrow-right')}</a>` : ''
+  return `<ol class="timeline">${visible.map(entry=>`<li>${card(entry,archive)}</li>`).join('')}</ol>${link}`
+}
+function showDetail(kind,item) {
   const back=document.querySelector('.back')
   if(new URLSearchParams(location.search).get('from')==='all') {
     back.href=kind+'.html'
@@ -81,25 +98,21 @@ function detail(kind,item) {
   document.querySelector('.archive').classList.add('detail')
   document.querySelector('h1').textContent=title(item)
   document.title=title(item)+' | '+data.name
-  const meta=item.work?`<div class="detail-meta">${logo(item)}${escape(item.dates)}</div>`:
-    `${image(item)}<div class="detail-meta">${tags(item)}${social(item.url,'GitHub','View code on GitHub')}</div>`
-  return meta+`<p class="lead">${escape(item.description)}</p><div class="prose">${escape(item.details)}</div>`
+  return detail(item)
 }
 export function renderTimeline(kind) {
   const container=document.querySelector('#'+kind+' .entries')
   const archive=Boolean(document.body.dataset.page)
   const list=collections[kind]
-  const id=archive && new URLSearchParams(location.search).get('item')
+  const legacyId=archive && new URLSearchParams(location.search).get('item')
+  const id=document.body.dataset.item || legacyId
   const item=id && list.find(entry=>(entry.work || entry.title) && slug(entry)===id)
-  if(item) {
-    container.innerHTML=detail(kind,item)
-  } else {
-    const visible=archive ? list : list.slice(0,limit)
-    const card=kind==='projects'?projectCard:historyCard
-    const link=(!archive && list.length>limit) ?
-      `<a class="btn all" href="${kind}.html">View all ${heading[kind].toLowerCase()} ${icon('arrow-right')}</a>` : ''
-    container.innerHTML=`<ol class="timeline">${visible.map(entry=>`<li>${card(entry)}</li>`).join('')}</ol>${link}`
+  if(item && legacyId && import.meta.env.PROD && !document.body.dataset.item) {
+    location.replace(kind+'-'+slug(item)+'.html'+(new URLSearchParams(location.search).get('from')==='all'?'?from=all':''))
+    return
   }
+  if(item) container.innerHTML=showDetail(kind,item)
+  else if(!container.children.length) container.innerHTML=timeline(kind,archive)
   container.querySelectorAll('img').forEach(img=>{
     img.onerror=()=>img.remove()
     if(img.complete && !img.naturalWidth) img.remove()

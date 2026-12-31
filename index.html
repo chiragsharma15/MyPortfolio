@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -44,10 +44,10 @@
     <p id="invitation"></p>
     <div class="contact-grid">
       <form id="message-form">
-        <input aria-label="Name" name="sender" placeholder="Name" autocomplete="name" required maxlength="80" pattern=".*\S.*">
+        <input type="text" aria-label="Name" name="sender" placeholder="Name" autocomplete="name" required maxlength="80" pattern=".*\S.*">
         <input aria-label="Email" name="email" placeholder="Email address" type="email" autocomplete="email" required maxlength="180">
         <textarea aria-label="Message" name="message" placeholder="Your message" rows="6" required maxlength="1200"></textarea>
-        <button class="btn dark">Open email draft <i data-lucide="arrow-up-right"></i></button>
+        <button type="submit" class="btn dark">Open email draft <i data-lucide="arrow-up-right"></i></button>
         <small role="status">Review and send your message in your email app.</small>
       </form>
       <div class="connect">

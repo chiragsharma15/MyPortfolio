@@ -10,8 +10,8 @@ I’m a final-year MCA student at ABES Engineering College in Ghaziabad. I work 
 
 | Project | What I worked on | Code |
 | --- | --- | --- |
-| [Student Performance Predictor](https://chiragsharma15.github.io/MyPortfolio/projects.html?item=student-performance-predictor) | Compared three classifiers using cross-validation, accuracy and ROC AUC. | [Python · Scikit-learn](https://github.com/chiragsharma15/Student-Performance-Predictor) |
-| [InventoMate](https://chiragsharma15.github.io/MyPortfolio/projects.html?item=inventomate) | Led a team of five and designed the database and API for stock, purchases and sales. | [Flask · PostgreSQL · React](https://github.com/chiragsharma15/InventoMate) |
+| [Student Performance Predictor](https://chiragsharma15.github.io/MyPortfolio/projects-student-performance-predictor.html) | Compared three classifiers using cross-validation, accuracy and ROC AUC. | [Python · Scikit-learn](https://github.com/chiragsharma15/Student-Performance-Predictor) |
+| [InventoMate](https://chiragsharma15.github.io/MyPortfolio/projects-inventomate.html) | Led a team of five and designed the database and API for stock, purchases and sales. | [Flask · PostgreSQL · React](https://github.com/chiragsharma15/InventoMate) |
 
 ## How the site works
 
@@ -48,7 +48,9 @@ Each timeline shows five entries at most. When a sixth entry is added, a **View 
 
 ## Publish
 
-Commit and push changes to `main`. [GitHub Actions](https://github.com/chiragsharma15/MyPortfolio/actions) builds the site and deploys only `dist/` to GitHub Pages. Saving locally alone does not publish a change.
+Commit and push changes to `main`. [GitHub Actions](https://github.com/chiragsharma15/MyPortfolio/actions) builds the site and publishes the contents of `dist/` through the `gh-pages` branch. Saving locally alone does not publish a change.
+
+The build generates a [sitemap](https://chiragsharma15.github.io/MyPortfolio/sitemap.xml) and a separate HTML file for each case study and work entry. Direct links work on static hosts. If the public URL changes, update the base address in [scripts/pages.js](scripts/pages.js) and the links above.
 
 <details>
 <summary>Credits and data sources</summary>

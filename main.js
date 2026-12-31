@@ -24,6 +24,8 @@ function contact() {
   el('.links').innerHTML=Object.entries(data.links).map(([name,url])=>social(url,name)).join('')+
     social('mailto:'+data.email,'Gmail','Email '+data.name)
   const form=el('#message-form')
+  const hint=el('#message-form small').textContent
+  form.oninput=()=>set('#message-form small',hint)
   form.onsubmit=event=>{
     event.preventDefault()
     const fields=new FormData(form)
@@ -34,10 +36,16 @@ function contact() {
       return
     }
     const sender=fields.get('sender').trim()
-    const subject=encodeURIComponent('Portfolio enquiry from '+sender)
-    const body=encodeURIComponent(message+'\n\n'+sender+'\n'+fields.get('email'))
+    const subject=encodeURIComponent(('Portfolio enquiry from '+sender).toWellFormed())
+    const body=encodeURIComponent((message+'\n\n'+sender+'\n'+fields.get('email')).toWellFormed())
+    const draft='mailto:'+data.email+'?subject='+subject+'&body='+body
+    if(draft.length>2000) {
+      set('#message-form small','This draft is too long for some email apps. Shorten the message or copy it into your email app directly.')
+      form.elements.message.focus()
+      return
+    }
     set('#message-form small','Send the draft in your email app. If it didn’t open, copy my email address to contact me directly.')
-    window.location.href='mailto:'+data.email+'?subject='+subject+'&body='+body
+    window.location.href=draft
   }
 }
 

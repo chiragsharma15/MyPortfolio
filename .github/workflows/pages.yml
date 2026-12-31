@@ -25,20 +25,43 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v4
+      - run: npm test
+      - uses: actions/upload-artifact@v4
         with:
-          path: dist
+          name: portfolio
+          path: dist/
+          retention-days: 1
+          if-no-files-found: error
 
-  deploy:
+  publish:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.release.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: release
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/download-artifact@v5
+        with:
+          name: portfolio
+          path: build
+      - name: Update the Pages publishing branch
+        working-directory: site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r --ignore-unmatch -- assets images '*.html' '*.pdf' '*.xml' robots.txt
+          cp -r ../build/. .
+          touch .nojekyll
+          git add --all
+          if ! git diff --staged --quiet; then
+            git commit -m "Publish ${GITHUB_SHA}"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Request a build from the configured Pages source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
