@@ -13,7 +13,8 @@ function publish(file,html,label,description) {
   const url=file==='index.html'?base:base+file
   if(urls.has(url)) throw Error('Repeated page URL. Use distinct entry titles for '+url)
   urls.add(url)
-  const pageTitle=escape(label+' | '+data.name)
+  const shareTitle=escape(label+' | '+data.name)
+  const pageTitle=file==='index.html'?escape(data.name):shareTitle
   const summary=escape(description || data.summary)
   const metadata=`<title>${pageTitle}</title>
 <meta name="description" content="${summary}">
@@ -22,7 +23,7 @@ function publish(file,html,label,description) {
 <link rel="sitemap" type="application/xml" href="${base}sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${escape(data.name)}">
-<meta property="og:title" content="${pageTitle}">
+<meta property="og:title" content="${shareTitle}">
 <meta property="og:description" content="${summary}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${preview}">
