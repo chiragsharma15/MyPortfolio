@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" font-family="Arial, sans-serif" fill="#354153">
+  <rect width="940" height="400" fill="white"/>
+  <text x="54" y="60" font-size="27" font-weight="bold">Student performance · Model comparison</text>
+  <text x="54" y="99" font-size="22">ROC AUC by classifier</text>
+  <path stroke="#e6eaee" stroke-width="2" d="M285 124v210m135-210v210m135-210v210m135-210v210m135-210v210"/>
+  <g font-size="23" text-anchor="end">
+    <text x="258" y="166">Random forest</text>
+    <text x="258" y="237">Logistic regression</text>
+    <text x="258" y="308">Decision tree</text>
+  </g>
+  <rect x="285" y="138" width="524" height="40" rx="4" fill="#247f74"/>
+  <rect x="285" y="209" width="520" height="40" rx="4" fill="#4775a6"/>
+  <rect x="285" y="280" width="476" height="40" rx="4" fill="#cf8842"/>
+  <g font-size="22" font-weight="bold">
+    <text x="824" y="166">0.970</text><text x="820" y="237">0.963</text><text x="776" y="308">0.881</text>
+  </g>
+  <g font-size="19" fill="#606977" text-anchor="middle">
+    <text x="285" y="361">0</text><text x="420" y="361">0.25</text><text x="555" y="361">0.50</text><text x="690" y="361">0.75</text><text x="825" y="361">1.00</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" font-family="Arial,sans-serif" fill="#27344c">
+  <rect width="940" height="400" fill="#edf2f8"/>
+  <path d="M0 0h940v76H0z" fill="#202e45"/>
+  <path d="M35 26l19-9 19 9v22l-19 10-19-10zM35 26l19 10 19-10M54 36v22" stroke="#66dcd0" stroke-width="3" fill="none"/>
+  <text font-size="28" font-weight="bold" fill="white" x="88" y="49">InventoMate</text>
+  <text x="904" y="47" font-size="20" fill="#c7d4eb" text-anchor="end">Dashboard   /   Sample data</text>
+  <rect x="28" y="100" rx="10" width="558" height="276" fill="white"/>
+  <rect x="610" y="100" rx="10" width="302" height="276" fill="white"/>
+  <g font-size="22" font-weight="bold">
+    <text x="54" y="142">Monthly sales</text><text x="636" y="142">Product counts</text>
+  </g>
+  <path d="M68 185h480M68 235h480M68 285h480M68 333h480" fill="none" stroke="#dfe6f2" stroke-width="2"/>
+  <path d="M88 333v-20m40 20v-40m40 40v-80m40 80v-100m40 100v-120m40 120v-40m40 40v-20m40 20v-70m40 70v-90m40 90v-140m40 140v-50m40 50v-140" stroke="#4f79c6" stroke-width="24"/>
+  <g font-size="17" text-anchor="middle" fill="#69768b"><text x="88" y="357">Jan</text><text x="208" y="357">Apr</text><text x="328" y="357">Jul</text><text x="448" y="357">Oct</text><text x="528" y="357">Dec</text></g>
+  <g transform="rotate(-90 761 256)" stroke-width="35" fill="none">
+    <circle cx="761" cy="256" r="77" pathLength="38" stroke="#5984cb"/>
+    <circle cx="761" cy="256" r="77" pathLength="38" stroke="#49b4a5" stroke-dasharray="23 15"/>
+    <circle cx="761" cy="256" r="77" pathLength="38" stroke="#efac53" stroke-dasharray="14 24"/>
+    <circle cx="761" cy="256" r="77" pathLength="38" stroke="#e57571" stroke-dasharray="6 32"/>
+    <circle cx="761" cy="256" r="77" pathLength="38" stroke="#9e96d6" stroke-dasharray="1 37"/>
+  </g>
+  <text x="761" y="270" text-anchor="middle" font-weight="bold" font-size="42">38</text>
+</svg>
