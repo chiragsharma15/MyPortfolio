@@ -1,0 +1,21 @@
+{
+  "name": "Chirag Sharma",
+  "role": "Python & Machine Learning",
+  "summary": "I’m a final-year MCA student at ABES Engineering College, Ghaziabad. I build Python APIs and train machine learning models.",
+  "skills": ["Python","JavaScript","C++","SQL","Scikit-learn","Pandas","Flask","PostgreSQL","Git"],
+  "bio": "My first backend internship gave me a practical problem to solve. How could we save people time on manual data entry? I worked on Python APIs backed by PostgreSQL and learned how much reliable data handling matters.\n\nToday I’m interested in applied AI. I enjoy following data from the database through preprocessing and model evaluation, then building a way for people to use the result.",
+  "education": [
+    {"dates":"2025 – Present","degree":"Master of Computer Applications","college":"ABES Engineering College, Ghaziabad"},
+    {"dates":"2021 – 2024","degree":"Bachelor of Computer Applications","college":"Uttam Institute of Technology & Management, Agra"}
+  ],
+  "experience": [
+    {"dates":"Feb – May 2024","position":"Tech Trainee Intern","company":"Glastic Global","description":"I built and maintained REST APIs in Python and PostgreSQL that cut manual data handling by about 30%. I also worked with frontend developers and QA to track down recurring API errors."}
+  ],
+  "projects": [
+    {"title":"Student Performance Predictor","description":"I compared logistic regression and random forest classifiers to predict academic performance. I cleaned the data, encoded features and used cross-validation to tune both models.","stack":"Python, Scikit-learn, Pandas, NumPy","url":"https://github.com/chiragsharma15/Student-Performance-Predictor","image":"","icon":"chart-no-axes-combined"},
+    {"title":"InventoMate","description":"I led a team of five building an inventory system for purchases, sales and stock tracking. I designed the PostgreSQL schema and built the Flask API that connects it to the React interface.","stack":"Flask, PostgreSQL, React, Tailwind CSS","url":"https://github.com/chiragsharma15/InventoMate","image":"","icon":"boxes"}
+  ],
+  "invitation":"I’m looking for opportunities in applied AI and backend development. Have a role or project in mind?",
+  "email":"chiragshrmaa15@gmail.com",
+  "links":{"GitHub":"https://github.com/chiragsharma15","LinkedIn":"https://www.linkedin.com/in/chiragsharmaaiml/","LeetCode":"https://leetcode.com/u/chiragsharma15/"}
+}

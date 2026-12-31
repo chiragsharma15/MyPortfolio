@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio editor</title>
+<style>
+body{max-width:760px;margin:auto;padding:24px;font:16px/1.5 system-ui;background:#f5f5f5;color:#252525}
+header{position:sticky;top:0;background:#f5f5f5;padding:16px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+button{padding:12px 18px;background:#262626;color:white;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.5}
+fieldset{border:0;background:white;padding:20px;border-radius:12px;margin:16px 0}
+label{display:block;text-transform:capitalize;font-weight:500}
+input,textarea{display:block;width:100%;box-sizing:border-box;font:inherit;margin:6px 0 20px;padding:10px;border:1px solid #ccc;border-radius:6px}
+a{color:inherit}
+</style>
+<h1>Portfolio editor</h1>
+<p>Open <b>portfolio.json</b> in the project folder using Chrome or Edge. Save your edits and refresh the preview. Changes stay on this computer.</p>
+<header><button id="openFile">Open portfolio.json</button><button id="save" disabled>Save changes</button><a href="./" target="_blank">Preview ↗</a><span role="status"></span></header>
+<form></form>
+<script>
+const form=document.querySelector('form'),statusLine=document.querySelector('span'),saveButton=document.querySelector('#save')
+let handle,data,original
+function add(tag,parent,text){
+ const node=document.createElement(tag)
+ parent.append(node)
+ if(text)node.textContent=text
+ return node
+}
+function action(text,handler){
+ const control=add('button',form,text)
+ control.type='button'
+ control.onclick=handler
+}
+function field(parent,obj,key,label=key){
+ const long=['bio','description','summary','invitation'].includes(key)
+ const input=add(long?'textarea':'input',add('label',parent,label))
+ if(long)input.rows=key==='bio'?9:4
+ if(key==='email')input.type='email'
+ if(key==='url'||obj===data.links){input.type='url';input.pattern='https://.+'}
+ input.value=key==='skills'?obj[key].join(', '):obj[key]
+ input.required=!['image','icon'].includes(key)
+ input.oninput=()=>{
+ obj[key]=key==='skills'?input.value.split(',').map(s=>s.trim()).filter(Boolean):input.value
+ statusLine.textContent='Unsaved edits'
+ }
+}
+function render(){
+ form.replaceChildren()
+ const profile=add('fieldset',form)
+ for(const key of ['name','role','summary','bio','skills','invitation','email'])field(profile,data,key,key==='skills'?'Skills (comma separated)':key)
+ for(const key of Object.keys(data.links))field(profile,data.links,key)
+ for(const [group,keys] of Object.entries({projects:['title','description','stack','url','image'],experience:['dates','position','company','description'],education:['dates','degree','college']})){
+ add('h2',form,group[0].toUpperCase()+group.slice(1))
+ const list=data[group]
+ list.forEach((item,i)=>{
+ const box=add('fieldset',form)
+ for(const key of keys)field(box,item,key,key==='image'?'Image URL (optional)':key)
+ const remove=add('button',box,'Remove entry')
+ remove.type='button'
+ remove.onclick=()=>{if(confirm('Remove this entry from the draft?')){list.splice(i,1);render();statusLine.textContent='Unsaved edits'}}
+ })
+ action('+ Add entry',()=>{list.push(Object.fromEntries(keys.map(k=>[k,''])));render();statusLine.textContent='Unsaved edits'})
+ }
+}
+document.querySelector('#openFile').onclick=async()=>{
+ try{
+ const [file]=await window.showOpenFilePicker()
+ if(file.name!=='portfolio.json')throw Error('Choose portfolio.json')
+ const text=await (await file.getFile()).text()
+ const parsed=JSON.parse(text)
+ if(!parsed.links||!parsed.skills||!parsed.projects)throw Error('Invalid portfolio')
+ handle=file;original=text;data=parsed;render();saveButton.disabled=false;statusLine.textContent='Ready'
+ }catch(e){statusLine.textContent=e.message}
+}
+saveButton.onclick=async()=>{
+ if(!form.reportValidity())return
+ try{
+ if(await (await handle.getFile()).text()!==original)throw Error('File changed elsewhere. Reopen before saving.')
+ const content=JSON.stringify(data,null,2)+'\n'
+ const stream=await handle.createWritable()
+ await stream.write(content);await stream.close()
+ original=content;statusLine.textContent='Saved locally'
+ }catch(e){statusLine.textContent=e.message}
+}
+</script></html>
