@@ -11,6 +11,7 @@ I’m a final-year MCA student at ABES Engineering College in Ghaziabad. I work 
 | Project | What I worked on | Code |
 | --- | --- | --- |
 | [Student Performance Predictor](https://chiragsharma15.github.io/MyPortfolio/projects-student-performance-predictor.html) | Compared three classifiers using cross-validation, accuracy and ROC AUC. | [Python · Scikit-learn](https://github.com/chiragsharma15/Student-Performance-Predictor) |
+| [Chicago Taxi Fare Prediction](https://chiragsharma15.github.io/MyPortfolio/projects-chicago-taxi-fare-prediction.html) | Compared distance-only and time-aware fare estimates on 31,694 Chicago taxi trips. | [Python · PyTorch](https://github.com/chiragsharma15/Taxi-linear-regression) |
 | [InventoMate](https://chiragsharma15.github.io/MyPortfolio/projects-inventomate.html) | Led a team of five and designed the database and API for stock, purchases and sales. | [Flask · PostgreSQL · React](https://github.com/chiragsharma15/InventoMate) |
 
 ## How the site works
@@ -55,7 +56,7 @@ The build generates a [sitemap](https://chiragsharma15.github.io/MyPortfolio/sit
 <details>
 <summary>Credits and data sources</summary>
 
-- Project charts use the [classifier results](https://github.com/chiragsharma15/Student-Performance-Predictor#-results) and [sample sales data](https://github.com/chiragsharma15/InventoMate/blob/main/src/pages/Dashboard.js) from the linked repositories.
+- Project charts use [classifier results](https://github.com/chiragsharma15/Student-Performance-Predictor#-results), [taxi model training errors](https://github.com/chiragsharma15/Taxi-linear-regression/blob/main/linear_regression_taxi.py) and [sample sales data](https://github.com/chiragsharma15/InventoMate/blob/main/src/pages/Dashboard.js).
 - Organization marks come from [ABES Engineering College](https://www.abes.ac.in/), [Uttam Institute](https://uttaminstitute.ac.in/) and [Glastic Global](https://glasticglobal.com/).
 - Typography uses Montserrat and Poppins via Fontsource. Icons come from Lucide, Simple Icons and Font Awesome.
 - Layout inspiration from [Alexandre Fernandes](https://alexandrefernandes.dev/de).
