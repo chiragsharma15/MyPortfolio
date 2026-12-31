@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" font-family="Arial, sans-serif" fill="#233248">
+  <rect width="940" height="400" fill="white"/>
+  <text x="38" y="52" font-size="29" font-weight="bold">Chicago taxi fares · Training RMSE</text>
+  <g stroke="#dfe5ec" stroke-width="2"><path d="M100 108h480M100 168h480M100 228h480M100 288h480"/></g>
+  <g font-size="21" fill="#586679" text-anchor="end">
+    <text x="83" y="115">$4.80</text><text x="83" y="175">$4.40</text>
+    <text x="83" y="235">$4.00</text><text x="83" y="295">$3.60</text>
+  </g>
+  <polyline fill="none" stroke="#3965a5" stroke-width="5" stroke-linejoin="round" points="100,202.5 132,223.5 164,231.0 196,237.0 228,243.0 260,250.5 292,255.0 324,259.5 356,262.5 388,264.0 420,265.5 452,265.5 484,265.5 516,265.5 548,265.5 580,265.5"/><circle cx="580" cy="265.5" r="7" fill="#3965a5"/>
+  <polyline fill="none" stroke="#c16412" stroke-width="5" stroke-linejoin="round" points="100,129.0 132,166.5 164,202.5 196,235.5 228,262.5 260,279.0 292,291.0 324,297.0 356,301.5 388,303.0 420,304.5 452,306.0 484,306.0 516,306.0 548,306.0 580,306.0"/><circle cx="580" cy="306.0" r="7" fill="#c16412"/>
+  <g font-size="21" fill="#586679" text-anchor="middle">
+    <text x="100" y="356">5</text><text x="260" y="356">10</text>
+    <text x="420" y="356">15</text><text x="580" y="356">20</text>
+    <text x="340" y="381">Epoch</text>
+  </g>
+  <rect x="638" y="80" width="272" height="272" fill="#f5f7fa" rx="14"/>
+  <text x="670" y="123" font-size="19" letter-spacing="2" font-weight="bold">EPOCH 20</text>
+  <g fill="#3965a5"><text x="670" y="169" font-size="22">Distance only</text><text x="670" y="211" font-size="39" font-weight="bold">$3.75</text></g>
+  <g fill="#a84d00"><text x="670" y="263" font-size="22">Distance + time</text><text x="670" y="305" font-size="39" font-weight="bold">$3.48</text></g>
+</svg>
