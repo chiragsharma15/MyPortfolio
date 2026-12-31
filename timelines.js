@@ -1,11 +1,11 @@
 import data from './portfolio.json' with {type:'json'}
 import {siGithub, siGmail, siLeetcode, siPython, siPostgresql, siJavascript, siCplusplus,
-  siGit, siPandas, siNumpy, siScikitlearn, siFlask} from 'simple-icons'
+  siGit, siPandas, siNumpy, siPytorch, siScikitlearn, siFlask} from 'simple-icons'
 import {faLinkedin} from '@fortawesome/free-brands-svg-icons'
 
 const symbols = {
   python:siPython, postgresql:siPostgresql, javascript:siJavascript, 'c++':siCplusplus,
-  git:siGit, pandas:siPandas, numpy:siNumpy, 'scikit-learn':siScikitlearn, flask:siFlask,
+  git:siGit, pandas:siPandas, numpy:siNumpy, pytorch:siPytorch, 'scikit-learn':siScikitlearn, flask:siFlask,
   github:siGithub, leetcode:siLeetcode, gmail:siGmail
 }
 export const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
