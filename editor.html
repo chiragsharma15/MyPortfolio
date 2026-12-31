@@ -3,7 +3,9 @@
 <title>Portfolio editor</title>
 <style>
 body{max-width:760px;margin:auto;padding:24px;font:16px/1.5 system-ui;background:#f5f5f5;color:#252525}
-header{position:sticky;top:0;background:#f5f5f5;padding:16px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header{position:sticky;top:0;background:#f5f5f5;padding:16px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap;z-index:1}
+img{display:block;object-fit:contain;max-width:100%;max-height:150px;margin:12px 0}
+input,textarea{scroll-margin-top:145px}
 button{padding:12px 18px;background:#262626;color:white;border:0;border-radius:8px;cursor:pointer}
 button:disabled{opacity:.5}
 fieldset{border:0;background:white;padding:20px;border-radius:12px;margin:16px 0}
@@ -29,35 +31,77 @@ function action(text,handler){
  control.type='button'
  control.onclick=handler
 }
-function field(parent,obj,key,label=key){
- const long=['bio','description','summary','invitation'].includes(key)
+const labels={
+  lead:'About me introduction', start:'Start year or YYYY-MM for sorting', dates:'Dates shown on card',
+  rank:'Project rank (1 is highest)', url:'GitHub URL', details:'Detail page text (separate paragraphs with a blank line)',
+  alt:'Project image description', image:'Preview image', logo:'Organization logo'
+}
+function field(parent,obj,key,label=labels[key] || key){
+ const long=['bio','description','summary','invitation','details'].includes(key)
  const input=add(long?'textarea':'input',add('label',parent,label))
- if(long)input.rows=key==='bio'?9:4
+ if(long)input.rows=['bio','details'].includes(key)?9:4
  if(key==='email')input.type='email'
+ if(key==='rank'){input.type='number';input.min=1;input.step=1}
+ if(key==='start'){input.pattern='[0-9]{4}(-(0[1-9]|1[0-2]))?';input.placeholder='2026-07'}
  if(key==='url'||obj===data.links){input.type='url';input.pattern='https://.+'}
- input.value=key==='skills'?obj[key].join(', '):obj[key]
- input.required=!['image','icon'].includes(key)
+ input.value=key==='skills'?obj[key].join(', '):(obj[key]??'')
+ input.required=!['image','logo','alt','description','details'].includes(key)
  input.oninput=()=>{
- obj[key]=key==='skills'?input.value.split(',').map(s=>s.trim()).filter(Boolean):input.value
+ obj[key]=key==='skills'?input.value.split(',').map(s=>s.trim()).filter(Boolean):key==='rank'?Number(input.value):input.value
  statusLine.textContent='Unsaved edits'
+ }
+ if(key==='image'||key==='logo'){
+   const preview=add('img',parent)
+   preview.alt=''
+   function show(){
+     const url=obj[key]||''
+     if(url.startsWith('data:'))input.value=''
+     input.placeholder=url.startsWith('data:')?'Embedded file. Paste a URL to replace.':'images/name.png or https://…'
+     if(url)preview.src=url
+     else preview.removeAttribute('src')
+   }
+   show()
+   input.addEventListener('change',show)
+   const picker=add('input',add('label',parent,'Or choose a file (up to 1 MB)'))
+   picker.type='file'
+   picker.accept='image/png,image/jpeg,image/webp'
+   picker.onchange=()=>{
+     const file=picker.files[0]
+     if(!file)return
+     if(file.size>1048576){picker.value='';alert('Choose a smaller image or use an image URL.');return}
+     const reader=new FileReader()
+     reader.onload=()=>{obj[key]=reader.result;show();statusLine.textContent='Unsaved edits'}
+     reader.readAsDataURL(file)
+   }
+   const clear=add('button',parent,'Clear image')
+   clear.type='button'
+   clear.onclick=()=>{input.value=picker.value='';input.oninput();show()}
  }
 }
 function render(){
  form.replaceChildren()
  const profile=add('fieldset',form)
- for(const key of ['name','role','summary','bio','skills','invitation','email'])field(profile,data,key,key==='skills'?'Skills (comma separated)':key)
+ for(const key of ['name','role','summary','lead','bio','skills','invitation','location','status','email'])field(profile,data,key,key==='skills'?'Skills (comma separated)':undefined)
  for(const key of Object.keys(data.links))field(profile,data.links,key)
- for(const [group,keys] of Object.entries({projects:['title','description','stack','url','image'],experience:['dates','position','company','description'],education:['dates','degree','college']})){
+ for(const [group,keys] of Object.entries({
+   projects:['title','rank','description','stack','url','details','alt','image'],
+   experience:['position','company','start','dates','description','details','logo'],
+   education:['degree','college','start','dates','description','logo']
+ })){
  add('h2',form,group[0].toUpperCase()+group.slice(1))
  const list=data[group]
  list.forEach((item,i)=>{
  const box=add('fieldset',form)
- for(const key of keys)field(box,item,key,key==='image'?'Image URL (optional)':key)
+ for(const key of keys)field(box,item,key)
  const remove=add('button',box,'Remove entry')
  remove.type='button'
  remove.onclick=()=>{if(confirm('Remove this entry from the draft?')){list.splice(i,1);render();statusLine.textContent='Unsaved edits'}}
  })
- action('+ Add entry',()=>{list.push(Object.fromEntries(keys.map(k=>[k,''])));render();statusLine.textContent='Unsaved edits'})
+ action('+ Add entry',()=>{
+   const item=Object.fromEntries(keys.map(k=>[k,'']))
+   if(group==='projects')item.rank=1+Math.max(0,...list.map(p=>p.rank))
+   list.push(item);render();statusLine.textContent='Unsaved edits'
+ })
  }
 }
 document.querySelector('#openFile').onclick=async()=>{

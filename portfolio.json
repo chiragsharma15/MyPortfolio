@@ -1,21 +1,79 @@
 {
   "name": "Chirag Sharma",
-  "role": "Python & Machine Learning",
-  "summary": "I’m a final-year MCA student at ABES Engineering College, Ghaziabad. I build Python APIs and train machine learning models.",
-  "skills": ["Python","JavaScript","C++","SQL","Scikit-learn","Pandas","Flask","PostgreSQL","Git"],
-  "bio": "My first backend internship gave me a practical problem to solve. How could we save people time on manual data entry? I worked on Python APIs backed by PostgreSQL and learned how much reliable data handling matters.\n\nToday I’m interested in applied AI. I enjoy following data from the database through preprocessing and model evaluation, then building a way for people to use the result.",
+  "role": "Python Developer | Machine Learning & Applied AI",
+  "summary": "I’m a final-year MCA student at ABES Engineering College in Ghaziabad. I’ve built APIs for inventory tracking and trained models to predict student performance.",
+  "skills": [
+    "PostgreSQL",
+    "Flask",
+    "Python",
+    "Pandas",
+    "JavaScript",
+    "Git",
+    "C++",
+    "NumPy",
+    "Scikit-learn",
+    "SQL"
+  ],
+  "bio": "During my internship at Glastic Global, I worked on a problem that took time away from the team every day. People were handling data manually. The APIs I built and maintained with Python and PostgreSQL cut that work by about 30%.\n\nOn InventoMate, I led a five-person team and designed the database behind purchases, sales and stock tracking. For my student performance project, I compared three classifiers to see how well each one predicted exam outcomes.\n\nI’m looking for a role where I can bring those two interests together, from preparing data and evaluating a model to building the API that puts it to work.",
   "education": [
-    {"dates":"2025 – Present","degree":"Master of Computer Applications","college":"ABES Engineering College, Ghaziabad"},
-    {"dates":"2021 – 2024","degree":"Bachelor of Computer Applications","college":"Uttam Institute of Technology & Management, Agra"}
+    {
+      "dates": "2025 – Present",
+      "degree": "Master of Computer Applications",
+      "college": "ABES Engineering College, Ghaziabad",
+      "start": "2025",
+      "logo": "images/abes.webp",
+      "description": "Final-year MCA student at ABES Engineering College, affiliated with Dr. A.P.J. Abdul Kalam Technical University."
+    },
+    {
+      "dates": "2021 – 2024",
+      "degree": "Bachelor of Computer Applications",
+      "college": "Uttam Institute of Technology & Management, Agra",
+      "start": "2021",
+      "logo": "images/uttam.jpg",
+      "description": "Completed my BCA at Uttam Institute, affiliated with Dr. Bhimrao Ambedkar University, with a final score of 78.91%."
+    }
   ],
   "experience": [
-    {"dates":"Feb – May 2024","position":"Tech Trainee Intern","company":"Glastic Global","description":"I built and maintained REST APIs in Python and PostgreSQL that cut manual data handling by about 30%. I also worked with frontend developers and QA to track down recurring API errors."}
+    {
+      "dates": "Feb – May 2024",
+      "position": "Tech Trainee Intern",
+      "company": "Glastic Global",
+      "description": "Built and maintained Python APIs backed by PostgreSQL, reducing manual data handling by about 30%.",
+      "start": "2024-02",
+      "logo": "images/glastic.png",
+      "details": "The goal was to reduce the time the team spent handling data manually. I worked on REST endpoints in Python and on the PostgreSQL queries behind them.\n\nWhen the same API errors kept coming back, I traced them through the backend logic and database calls. I worked with frontend developers and QA to check that the fixes also worked in the interface.\n\nThe biggest lesson for me was to follow a request all the way from the interface to the database. That made it easier to isolate problems and explain a fix to the rest of the team."
+    }
   ],
   "projects": [
-    {"title":"Student Performance Predictor","description":"I compared logistic regression and random forest classifiers to predict academic performance. I cleaned the data, encoded features and used cross-validation to tune both models.","stack":"Python, Scikit-learn, Pandas, NumPy","url":"https://github.com/chiragsharma15/Student-Performance-Predictor","image":"","icon":"chart-no-axes-combined"},
-    {"title":"InventoMate","description":"I led a team of five building an inventory system for purchases, sales and stock tracking. I designed the PostgreSQL schema and built the Flask API that connects it to the React interface.","stack":"Flask, PostgreSQL, React, Tailwind CSS","url":"https://github.com/chiragsharma15/InventoMate","image":"","icon":"boxes"}
+    {
+      "title": "Student Performance Predictor",
+      "description": "I trained three classifiers to predict whether a student would pass a math exam. Random forest achieved the highest ROC AUC, about 0.97.",
+      "stack": "Python, Scikit-learn, Pandas, NumPy",
+      "url": "https://github.com/chiragsharma15/Student-Performance-Predictor",
+      "image": "images/predictor.svg",
+      "rank": 1,
+      "alt": "ROC AUC comparison for logistic regression, decision tree and random forest.",
+      "details": "The goal was to predict a pass or fail outcome, using 40 as the passing score in math. I prepared the student records and encoded categorical features, including test preparation and parental education.\n\nI compared logistic regression, a decision tree and a random forest using five-fold cross-validation. Accuracy alone did not settle the choice. Logistic regression and random forest both reached about 91.5% accuracy.\n\nRandom forest had the highest ROC AUC, about 0.970 compared with 0.963 for logistic regression and 0.881 for the decision tree. The project supports individual predictions from the command line and batch predictions from a CSV file."
+    },
+    {
+      "title": "InventoMate",
+      "description": "I led a team of five building an inventory system for purchases, sales and stock tracking. I designed the PostgreSQL schema and built the Flask API that connects it to the React interface.",
+      "stack": "Flask, PostgreSQL, React, Tailwind CSS",
+      "url": "https://github.com/chiragsharma15/InventoMate",
+      "image": "images/inventomate.svg",
+      "rank": 2,
+      "alt": "InventoMate dashboard illustration showing sample monthly sales and product counts.",
+      "details": "InventoMate brings purchases, sales and inventory records into one system. I led a five-person team, divided up the work and coordinated the connection between the React interface and the backend.\n\nI designed the PostgreSQL schema and built REST endpoints with Flask. The main design question was how to represent each purchase and sale so that both operations could be traced back to the same product.\n\nThe dashboard brings sales and product information together for a quick review. The preview above uses sample data from the project, not live business records."
+    }
   ],
-  "invitation":"I’m looking for opportunities in applied AI and backend development. Have a role or project in mind?",
-  "email":"chiragshrmaa15@gmail.com",
-  "links":{"GitHub":"https://github.com/chiragsharma15","LinkedIn":"https://www.linkedin.com/in/chiragsharmaaiml/","LeetCode":"https://leetcode.com/u/chiragsharma15/"}
+  "invitation": "Have a project, a job opening or a question? I’d love to hear from you.",
+  "email": "chiragshrmaa15@gmail.com",
+  "links": {
+    "GitHub": "https://github.com/chiragsharma15",
+    "LinkedIn": "https://www.linkedin.com/in/chiragsharmaaiml/",
+    "LeetCode": "https://leetcode.com/u/chiragsharma15/"
+  },
+  "lead": "I build Python APIs and use machine learning to answer practical questions about data.",
+  "location": "Ghaziabad, Uttar Pradesh, India",
+  "status": "Open to opportunities in applied AI and backend development."
 }

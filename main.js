@@ -3,46 +3,63 @@ import '@fontsource/poppins/latin-200.css'
 import '@fontsource/poppins/latin-300.css'
 import '@fontsource/poppins/latin-400.css'
 import './style.css'
-import {createIcons,ChevronDown,ArrowUp,ArrowUpRight,Copy,Boxes,ChartNoAxesCombined,Database,CodeXml,FlaskConical,Table2,BrainCircuit} from 'lucide'
-import {faPython,faJs,faGitAlt} from '@fortawesome/free-brands-svg-icons'
+import {createIcons,ChevronDown,ArrowUp,ArrowRight,ArrowUpRight,Copy,Database,CodeXml,
+  Download,Image,MapPin,BriefcaseBusiness} from 'lucide'
 import data from './portfolio.json'
+import {mountKeyboard} from './keyboard.js'
+import {renderTimeline,escape,mark,social} from './timelines.js'
 
 const el = selector => document.querySelector(selector)
 const set = (selector,value) => el(selector).textContent=value
-const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const fill = (selector,items,render) => el(selector).innerHTML=items.map(render).join('')
-const icon = name => '<i data-lucide="'+escape(name)+'"></i>'
-const external = (url,label) => '<a href="'+escape(url)+'" target="_blank" rel="noopener">'+escape(label)+icon('arrow-up-right')+'</a>'
-set('h1',data.name)
-set('.role',data.role)
-set('#summary',data.summary)
-set('#bio',data.bio)
-set('#invitation',data.invitation)
-set('#mail',data.email)
-el('#mail').href='mailto:'+data.email
-set('footer span','© '+new Date().getFullYear()+' '+data.name)
-el('button').onclick=async()=>{
-  try{await navigator.clipboard.writeText(data.email); set('small','Copied!')}
-  catch{set('small','Select the address to copy it.')}
-  setTimeout(()=>set('small',''),2500)
+
+function contact() {
+  for(const field of ['invitation','location','status']) set('#'+field,data[field])
+  set('#mail',data.email)
+  el('#mail').href='mailto:'+data.email
+  el('.email button').onclick=async()=>{
+    try{await navigator.clipboard.writeText(data.email); set('.email small','Copied!')}
+    catch{set('.email small','Select the address to copy it.')}
+    setTimeout(()=>set('.email small',''),2500)
+  }
+  el('.links').innerHTML=Object.entries(data.links).map(([name,url])=>social(url,name)).join('')+
+    social('mailto:'+data.email,'Gmail','Email '+data.name)
+  const form=el('#message-form')
+  form.onsubmit=event=>{
+    event.preventDefault()
+    const fields=new FormData(form)
+    const message=fields.get('message').trim()
+    if(!message) {
+      set('#message-form small','Please enter your message.')
+      form.elements.message.focus()
+      return
+    }
+    const sender=fields.get('sender').trim()
+    const subject=encodeURIComponent('Portfolio enquiry from '+sender)
+    const body=encodeURIComponent(message+'\n\n'+sender+'\n'+fields.get('email'))
+    set('#message-form small','Send the draft in your email app. If it didn’t open, copy my email address to contact me directly.')
+    window.location.href='mailto:'+data.email+'?subject='+subject+'&body='+body
+  }
 }
-fill('.links',Object.entries(data.links),([label,url])=>external(url,label))
-const brands={Python:faPython,JavaScript:faJs,Git:faGitAlt}
-const symbols={SQL:'database',PostgreSQL:'database',Flask:'flask-conical',Pandas:'table-2','Scikit-learn':'brain-circuit'}
-fill('.tools',data.skills,skill=>{
-  const glyph=brands[skill]?.icon
-  const mark=glyph? `<svg viewBox="0 0 ${glyph[0]} ${glyph[1]}" fill="currentColor"><path d="${glyph[4]}"/></svg>`:icon(symbols[skill]||'code-xml')
-  return `<div>${mark}${escape(skill)}</div>`
-})
-fill('#education',data.education,e=>`<article><time>${escape(e.dates)}</time><h3>${escape(e.degree)}</h3>${escape(e.college)}</article>`)
-fill('#work',data.experience,e=>`<article><time>${escape(e.dates)}</time><div><h3>${escape(e.position)} · ${escape(e.company)}</h3><p>${escape(e.description)}</p></div></article>`)
-fill('.timeline',data.projects,p=>`<article>${p.image?'<img src="'+escape(p.image)+'" alt="">':icon(p.icon||'code-xml')}<h3>${escape(p.title)}</h3><p>${escape(p.description)}</p><div class="tags">${p.stack.split(',').map(s=>'<span>'+escape(s.trim())+'</span>').join('')}</div>${external(p.url,'View project')}</article>`)
-createIcons({icons:{ChevronDown,ArrowUp,ArrowUpRight,Copy,Boxes,ChartNoAxesCombined,Database,CodeXml,FlaskConical,Table2,BrainCircuit}})
-const letters=data.name.split(' ')[0].toUpperCase().split('')
-el('#keys').innerHTML='<div class="board">'+letters.map(letter=>`<div class="key"><b>${escape(letter)}</b></div>`).join('')+'</div>'
-const keys=document.querySelectorAll('.key')
-document.addEventListener('keydown',event=>{
-  if(event.repeat||event.ctrlKey||event.metaKey||event.altKey)return
-  const key=keys[letters.indexOf(event.key.toUpperCase())]
-  if(key){key.classList.add('pressed');setTimeout(()=>key.classList.remove('pressed'),180)}
-})
+
+function home() {
+  set('h1',data.name)
+  set('.role',data.role)
+  for(const field of ['summary','bio','lead']) set('#'+field,data[field])
+  set('footer span','© '+new Date().getFullYear()+' '+data.name)
+  el('.tools').innerHTML=data.skills.map(skill=>`<div>${mark(skill)}${escape(skill)}</div>`).join('')
+  const stats=[
+    [data.projects.length,'Projects','#projects'],
+    [data.skills.length,'Technologies','#skills'],
+    [data.experience.length,data.experience.length===1?'Industry role':'Industry roles','#experience'],
+    [data.skills.filter(skill=>['Python','JavaScript','C++','SQL','C','Java','TypeScript','Go','Rust','R'].includes(skill)).length,'Languages','#skills']
+  ]
+  el('.stats').innerHTML=stats.map(([count,label,href])=>`<a href="${href}"><strong>${count}</strong>${label}</a>`).join('')
+  renderTimeline('experience')
+  renderTimeline('projects')
+  contact()
+  mountKeyboard(el('#keys'), data.name.trim().split(/\s+/)[0])
+}
+
+if(document.body.dataset.page) renderTimeline(document.body.dataset.page)
+else home()
+createIcons({icons:{ChevronDown,ArrowUp,ArrowRight,ArrowUpRight,Copy,Database,CodeXml,Download,Image,MapPin,BriefcaseBusiness}})
